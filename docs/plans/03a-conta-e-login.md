@@ -39,7 +39,7 @@ Entrar e sair não têm critério próprio na spec. Testes sem código de CA:
 
 | Arquivo | Mudança | Linhas |
 | --- | --- | --- |
-| `supabase/config.toml` | Novo e enxuto: mínimo de 8, sem confirmação, serviços sem uso desligados | 20 |
+| `supabase/config.jsonc` | Novo e enxuto: mínimo de 8, sem confirmação, serviços sem uso desligados | 20 |
 | `supabase/.gitignore` | Novo: arquivos temporários do CLI | 3 |
 | `.env.example` | Novo: `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY`, sem valores | 3 |
 | `package.json` | `@supabase/supabase-js`, `supabase` (dev), scripts `db:start`, `db:stop` e `test:integration` | 5 |
@@ -61,7 +61,7 @@ A estimativa está no limite. Se o código passar de 450 linhas, paro e proponho
 ## Ordem dos passos
 
 1. **Plano:** dividir o item 3 em `docs/plan.md`.
-2. **Supabase local:** instalar as dependências, criar `config.toml`, scripts e configuração de integração. Confirmar que `npm run db:start` sobe nesta máquina, que tem cerca de 6 GB de memória. Se não subir, a integração roda só no CI, e eu aviso.
+2. **Supabase local:** instalar as dependências, criar `config.jsonc`, scripts e configuração de integração. Confirmar que `npm run db:start` sobe nesta máquina, que tem cerca de 6 GB de memória. Se não subir, a integração roda só no CI, e eu aviso.
 3. **Integração:** escrever `auth.integration.test.ts`, com um e-mail aleatório por teste. Ele testa sobretudo a configuração: vê-lo falhar com o mínimo padrão do Supabase antes de fixar 8.
 4. **Conferir os erros reais** do Supabase: e-mail repetido, senha curta e senha muito longa. A documentação lida não informa o tamanho máximo da senha.
 5. **Formulário:** testes de tela, vê-los falhar e então `AuthForm.tsx`. Campos com rótulo, erro ligado ao campo (`aria-describedby`), `autocomplete` correto e botão travado durante o envio. Código de erro desconhecido vira aviso geral, sem registrar a senha.
@@ -78,4 +78,4 @@ A estimativa está no limite. Se o código passar de 450 linhas, paro e proponho
 
 ## Pendente para depois
 
-Nenhuma linha de `docs/plan.md` cobre criar o projeto na nuvem e publicar o site. O item 4 precisa disso para testar os avisos em aparelhos reais. Lá, o mínimo de 8 e o cadastro sem confirmação terão de ser configurados de novo, porque `config.toml` vale para o ambiente local até ser aplicado ao projeto.
+Nenhuma linha de `docs/plan.md` cobre criar o projeto na nuvem e publicar o site. O item 4 precisa disso para testar os avisos em aparelhos reais. Lá, o mínimo de 8 e o cadastro sem confirmação terão de ser configurados de novo, porque `config.jsonc` vale para o ambiente local até ser aplicado ao projeto.

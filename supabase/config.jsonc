@@ -1,0 +1,19 @@
+// Supabase local, usado no desenvolvimento e no CI. O que não aparece aqui segue o padrão do CLI.
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  "project_id": "mark-i",
+  "auth": {
+    "site_url": "http://localhost:5173",
+    "additional_redirect_urls": [],
+    "minimum_password_length": 8,
+    // Cadastro sem confirmação de e-mail (ADR 0015).
+    "email": { "enable_confirmations": false },
+  },
+  // Serviços que o projeto não usa.
+  "realtime": { "enabled": false },
+  "studio": { "enabled": false },
+  "local_smtp": { "enabled": false },
+  "storage": { "enabled": false },
+  "edge_runtime": { "enabled": false },
+  "analytics": { "enabled": false },
+}
