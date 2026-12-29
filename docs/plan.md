@@ -2,7 +2,9 @@
 
 1. Spec, ADRs e plano
 2. Repositório: AGENTS.md, build, testes e CI
-3. Criar conta, entrar, enviar uma nota e vê-la no mural, sem acesso às notas de outra pessoa (CA-01, CA-05, CA-06, CA-26, CA-27)
+3. Conta e primeira nota, em dois PRs:
+   - 3a. Criar conta, entrar e sair (CA-01)
+   - 3b. Enviar uma nota e vê-la no mural, sem acesso às notas de outra pessoa (CA-05, CA-06, CA-26, CA-27)
 4. Ativar avisos e receber um lembrete de data marcada que abre a nota (CA-12, CA-14, CA-18, CA-19, CA-28)
 5. Lembrete que repete no dia, tenta de novo, não duplica e retoma após uma parada (CA-13, CA-15, CA-16, CA-17)
 6. Recuperar a senha por e-mail (CA-03, CA-04)
