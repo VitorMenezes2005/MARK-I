@@ -10,3 +10,37 @@ body {
 main {
   padding: 1rem;
 }
+
+form {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 24rem;
+}
+
+/* 1rem evita o zoom automático do iPhone ao tocar no campo. */
+input,
+button {
+  font: inherit;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+}
+
+.error {
+  color: light-dark(#b00020, #ff8a80);
+  margin: 0;
+}
+
+.link {
+  background: none;
+  border: none;
+  color: inherit;
+  text-decoration: underline;
+}
+
+.account {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+}
