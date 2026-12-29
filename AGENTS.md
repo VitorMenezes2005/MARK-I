@@ -1,7 +1,7 @@
 # MARK I
 
 Mural de notas privadas com lembretes por notificação, usado principalmente no celular.
-Site instalável em React; Supabase e Cloudflare Pages estão decididos, mas ainda não configurados.
+Site instalável em React com Supabase, por enquanto só local. O projeto na nuvem e o Cloudflare Pages ainda não estão configurados.
 Spec: `docs/spec.md`. Decisões: `docs/adr/` (ignore as substituídas). Plano: `docs/plan.md`.
 
 ## Comandos
@@ -9,6 +9,7 @@ Spec: `docs/spec.md`. Decisões: `docs/adr/` (ignore as substituídas). Plano: `
 - `npm run dev`, `npm run build`, `npm run preview`
 - `npm run check`: formatação, lint, tipos e testes. Rode antes de concluir qualquer tarefa.
 - Separados: `npm run lint`, `npm test`, `npm run format:check`. Para corrigir: `npm run format`.
+- `npm run test:integration`: testes `*.integration.test.ts` contra o Supabase local, fora do `check`. Exige Docker e `npm run db:start`; para parar, `npm run db:stop`.
 
 ## Regras
 
@@ -24,6 +25,7 @@ Spec: `docs/spec.md`. Decisões: `docs/adr/` (ignore as substituídas). Plano: `
 
 - Fazer push, abrir PR ou fazer merge sem pedido explícito.
 - Pôr segredo no repositório ou em variável `VITE_*`, que fica visível no navegador.
+- Nunca escreva chave, senha ou token em código, teste, log ou commit. Valores ficam só no `.env.local`, que não vai pro Git. No front, só a URL e a chave `sb_publishable`. A chave `sb_secret` nunca entra no repositório.
 - Registrar em log textos de notas ou senhas.
 - Adicionar serviço pago, LLM ou algo fora do escopo da spec.
 - Trocar a chave VAPID: obriga todos a reativarem os avisos.
