@@ -27,6 +27,7 @@ const auth = vi.hoisted(() => {
   }
 })
 vi.mock('./supabase', () => ({ supabase: { auth } }))
+vi.mock('./Mural', () => ({ default: () => <p>mural</p> }))
 
 const email = 'ana@example.com'
 
@@ -55,11 +56,14 @@ test('CA-01: depois do cadastro mostra o e-mail e o botão Sair', async () => {
 })
 
 test('entrar mostra a área logada, e Sair volta ao login', async () => {
+  expect(screen.queryByText('mural')).not.toBeInTheDocument()
   await submit('Entrar')
   expect(screen.getByText(email)).toBeInTheDocument()
+  expect(screen.getByText('mural')).toBeInTheDocument()
 
   await userEvent.click(screen.getByRole('button', { name: 'Sair' }))
   expect(auth.signOut).toHaveBeenCalledWith({ scope: 'local' })
   expect(screen.getByRole('button', { name: 'Entrar' })).toBeInTheDocument()
   expect(screen.queryByText(email)).not.toBeInTheDocument()
+  expect(screen.queryByText('mural')).not.toBeInTheDocument()
 })
