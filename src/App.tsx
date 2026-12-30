@@ -1,6 +1,7 @@
 import type { Session } from '@supabase/supabase-js'
 import { useEffect, useState } from 'react'
 import AuthForm from './AuthForm'
+import Mural from './Mural'
 import { supabase } from './supabase'
 
 function App() {
@@ -20,16 +21,20 @@ function App() {
       {session === undefined && <p>Carregando…</p>}
       {session === null && <AuthForm />}
       {session && (
-        <div className="account">
-          <span>{session.user.email}</span>
-          <button
-            type="button"
-            // "local" sai só deste aparelho; o padrão sairia de todos.
-            onClick={() => supabase.auth.signOut({ scope: 'local' })}
-          >
-            Sair
-          </button>
-        </div>
+        <>
+          <div className="account">
+            <span>{session.user.email}</span>
+            <button
+              type="button"
+              // "local" sai só deste aparelho; o padrão sairia de todos.
+              onClick={() => supabase.auth.signOut({ scope: 'local' })}
+            >
+              Sair
+            </button>
+          </div>
+          {/* A key impede que as notas de uma conta fiquem na tela de outra. */}
+          <Mural key={session.user.id} />
+        </>
       )}
     </main>
   )

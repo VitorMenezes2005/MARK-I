@@ -19,10 +19,16 @@ form {
 
 /* 1rem evita o zoom automático do iPhone ao tocar no campo. */
 input,
+textarea,
 button {
   font: inherit;
   min-height: 2.75rem;
   padding: 0 0.75rem;
+}
+
+textarea {
+  padding: 0.75rem;
+  resize: vertical;
 }
 
 .error {
@@ -43,4 +49,26 @@ button {
   gap: 1rem;
   justify-content: space-between;
   overflow-wrap: anywhere;
+}
+
+/* Sem isto, um e-mail longo quebra o texto do botão. */
+.account button {
+  flex-shrink: 0;
+}
+
+.mural {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+  list-style: none;
+  padding: 0;
+}
+
+.mural li {
+  align-self: start;
+  border: 1px solid light-dark(#ccc, #555);
+  border-radius: 0.5rem;
+  overflow-wrap: anywhere;
+  padding: 0.75rem;
+  white-space: pre-wrap;
 }
